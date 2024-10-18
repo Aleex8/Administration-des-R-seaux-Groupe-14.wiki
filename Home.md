@@ -6,4 +6,4 @@ Bienvenue sur le Wiki du groupe 14 dans le cadre du cours d'Administration des r
 |----------------|-------------------|------------------|
 | Alexandre      | BRUGGER           |                  |
 | Lucien         | VERVAEREN         |                  |
-| Guillaume      | DELFERIERE        |                  |
+| Guillaume      | DELFERIERE        | GuillaumeDelferiere|
