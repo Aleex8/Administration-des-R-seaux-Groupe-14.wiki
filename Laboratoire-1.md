@@ -2,6 +2,10 @@
 - Voici notre rapport concernant le premier laboratoire du cours d'administration des réseaux. 
 ***
 
+# Notre infrastructure
+![schema_labo1](https://github.com/user-attachments/assets/18864b73-b403-406d-a14f-9565f134aa36)
+
+
 # Fonctionnement de Proxmox dans notre infrastructure 
 - Proxmox va nous servir à interconnecter les machines virtuelles entre elles mais aussi avec le réseau extérieur. Dans le cadre de ce laboratoire, nous allons seulement utiliser un Linux Bridge qui correspond à un switch virtuel. 
 
@@ -217,17 +221,31 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
 - Le nom du système est vm1
 
 ### Configuration de la vm102
-- La configuration est la même que la configuration de la vm100 mais diffère quand même sur quelques points : 
-- L'adresse IP de la VM102 est 192.168.2.2 => !! IP à vérifier !!
-- L'adresse IP de la passerelle par défaut est 192.168.1.1 => !! IP à vérifier !!
+La configuration est la même que la configuration de la vm100 mais diffère quand même sur quelques points : 
+- L'adresse IP de la VM102 est 172.16.0.141/24
+- L'adresse IP de la passerelle par défaut est 172.16.0.1
 - Le nom du système est vm2
-- Nous ajoutons une carte réseaux afin de se connecter au Linux Bridge vmbr1
+- Nous ajoutons une carte réseaux pour y lier le Linux Bridge vmbr1
 
 ![Ajout carte réseau vm3 vmbr1](https://github.com/user-attachments/assets/891371bf-c0bc-484d-9115-c77b0eaa3ff8)
 
-- Nous ajoutons une autre carte réseau afin de se connecter au Linux Bridge vmbr2
+- Nous ajoutons une carte réseaux pour y lier le Linux Bridge vmbr2
 
-## 10. Configuration du hardware
+
+## 10. Configuration en CLI du hardware de VM102
+- Accédez à la console via l'onglet Console
+
+- Se connecter à l'utilisateur soit Root (admin) soit coursAdmin (notre utilisateur)
+
+- Exécutez la commande `cat etc/network/interfaces` (qui est le fichier de configuration des interfaces de la VM102). Nous pouvons voir que l'interface `ens18` est bien déjà configuré pour la route vers internet.
+ 
+![image](https://github.com/user-attachments/assets/3506dd2e-c48c-4cb5-92b5-629d6de0d718)
+
+- Exécutez la commande `ip a`. Cela permet de voir les interfaces réseaux existantes de la VM102. Nous pouvons voir que `ens18` a bien l'ip 172.16.0.114 (comme marqué dans le fichier `etc/network/interfaces`). Cependant, nous pouvons également y voir les interfaces `ens19` et `ens20`. Nous pouvons aussi remarquer que les interfaces sont en état DOWN contrairement à l'interface `ens18` qui est l'état UP par défaut.
+
+![image](https://github.com/user-attachments/assets/e8c26f9e-f817-458f-9f95-e7b7bf63903c)
+
+- Ensuite il faut retourner dans le fichier etc/network/interfaces cette fois en mode édition avec la commande `nano etc/network/intefaces`et y ajouter les interfaces de vmbr1 (ens19) et vmbr2 (ens20) comme ceci :
 
 
 
