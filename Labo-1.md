@@ -36,10 +36,21 @@
 1. L'objectif de ce laboratoire est que la machine virtuelle 3 soit utilisée comme routeur afin que la machine 1 puisse communiquer avec la machine 2
 2. Nous allons maintenant vérifier l'interconnexion entre les machines virtuelles via des pings 
 - Ping depuis la machine virtuelle 3 vers la machine virtuelle 2
-- Ping depuis la machine virtuelle 2 vers la machine virtuelle 1
+- Ping depuis la machine virtuelle 3 vers la machine virtuelle 1
+
+
 - Ping depuis la machine virtuelle 1 vers la machine virtuelle 2
+
+
 - Ping depuis la machine virtuelle 2 vers la machine virtuelle 1
+
+
 3. Nous allons maintenant vérifier que nos machines virtuelles aient bien accès à Internet
 - Ping depuis la machine virtuelle 3 vers Internet 
+
+
 - Ping depuis la machine virtuelle 2 vers Internet
+
+
 - Ping depuis la machine virtuelle 1 vers Internet 
+
