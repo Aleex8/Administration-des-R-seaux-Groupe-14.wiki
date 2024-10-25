@@ -36,21 +36,37 @@
 1. L'objectif de ce laboratoire est que la machine virtuelle 3 soit utilisée comme routeur afin que la machine 1 puisse communiquer avec la machine 2
 2. Nous allons maintenant vérifier l'interconnexion entre les machines virtuelles via des pings 
 - Ping depuis la machine virtuelle 3 vers la machine virtuelle 2
+
+![ping vm3 vers vm2](https://github.com/user-attachments/assets/55a9361f-4d3c-483a-bcf2-2903b9e91334)
+
 - Ping depuis la machine virtuelle 3 vers la machine virtuelle 1
+
+![ping vm3 vers vm1](https://github.com/user-attachments/assets/d35683e3-fb61-48e2-ab0d-44d0a7c8a502)
 
 
 - Ping depuis la machine virtuelle 1 vers la machine virtuelle 2
 
+![ping vm1 vers 2](https://github.com/user-attachments/assets/99335b92-6670-489e-bccf-f447e7f3c1c8)
+
 
 - Ping depuis la machine virtuelle 2 vers la machine virtuelle 1
+
+![ping vm2 vers vm1](https://github.com/user-attachments/assets/63217a2b-5096-451d-b619-23e5e9de13b3)
 
 
 3. Nous allons maintenant vérifier que nos machines virtuelles aient bien accès à Internet
 - Ping depuis la machine virtuelle 3 vers Internet 
 
+![ping vm3 vers internet](https://github.com/user-attachments/assets/f00c02c8-d13f-4c8a-ac3a-e770f3f306bd)
+
 
 - Ping depuis la machine virtuelle 2 vers Internet
 
+![ping vm2 vers Internet](https://github.com/user-attachments/assets/827d7a76-d832-4132-be47-fbce8136593a)
+
 
 - Ping depuis la machine virtuelle 1 vers Internet 
+
+![ping vm1 vers Internet ](https://github.com/user-attachments/assets/85ab73d9-a785-4ad6-88b3-2a29fa42d6de)
+
 
