@@ -247,6 +247,25 @@ La configuration est la même que la configuration de la vm100 mais diffère qua
 
 - Ensuite il faut retourner dans le fichier etc/network/interfaces cette fois en mode édition avec la commande `nano etc/network/intefaces`et y ajouter les interfaces de vmbr1 (ens19) et vmbr2 (ens20) comme ceci :
 
+![image](https://github.com/user-attachments/assets/0a1ffb7c-56ed-4a2b-bf09-8108ff14a5e9)
+
+- Les interfaces ens18, ens19, et ens20 sont configurées avec allow-hotplug. Cela signifie que ces interfaces seront activées automatiquement lorsque le système détecte qu'elles sont connectées, mais elles ne seront pas activées par défaut au démarrage du système si elles ne sont pas déjà branchées ou détectées.
+
+- Une fois cette manipulation effectuée, il vous faudra exécuter ces commandes : `ip link set ens19 up` et `ip link set ens20 up` elles permettent d'activer les interfaces et passer leurs état de DOWN à UP. 
+
+- Exécuter ensuite `sudo systemctl restart networking` afin de redémarrer le service réseau.
+
+- Pour vérifier si les modifications ont bien été prise en compte : on re-exécute la commande ` ip a `. Voici l'affichage que vous devriez avoir si vous avez suivis toutes les étapes correctement :
+
+![image](https://github.com/user-attachments/assets/85578bd8-ea44-4448-b96e-a3a6addbe4fa)
+
+- Sur cette photo, vous pouvez voir que les interfaces `ens19` et `ens20` sont maintenant en état UP et possède bien des ip
+.
+ 
+
+
+
+
 
 
 # Objectif du laboratoire 
