@@ -227,6 +227,8 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
 
 - Nous ajoutons une autre carte réseau afin de se connecter au Linux Bridge vmbr2
 
+## 10. Configuration du hardware
+
 
 
 # Objectif du laboratoire 
