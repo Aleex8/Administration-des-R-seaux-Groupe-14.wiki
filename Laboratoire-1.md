@@ -2,17 +2,17 @@
 - Voici notre rapport concernant le premier laboratoire du cours d'administration des réseaux. 
 ***
 
-### Fonctionnement de Proxmox dans notre infrastructure 
+# Fonctionnement de Proxmox dans notre infrastructure 
 - Proxmox va nous servir à interconnecter les machines virtuelles entre elles mais aussi avec le réseau extérieur. Dans le cadre de ce laboratoire, nous allons seulement utiliser un Linux Bridge qui correspond à un switch virtuel. 
 
-### Étapes 
-1. La connexion à l'hyperviseur se fait via le site https://hyp-01.lssystem.be
+# Étapes 
+## 1.La connexion à l'hyperviseur se fait via le site https://hyp-01.lssystem.be
 
-2. Pour nous connecter, nous utilisons comme nom d'utilisateur "st14" basé sur numéro de groupe et le mot de passe par défaut "Test123"
+## 2. Pour nous connecter, nous utilisons comme nom d'utilisateur "st14" basé sur numéro de groupe et le mot de passe par défaut "Test123"
 
-3. Pour des raisons de sécurité, nous avons changé notre mot de passe. 
+## 3. Pour des raisons de sécurité, nous avons changé notre mot de passe. 
 
-4. Installation de Proxmox
+## 4. Installation de Proxmox
 - Nous n'avons accès qu'à une seule machine virtuelle. Nous allons donc aller dessus pour accéder à la console et commencer l'installation GUI afin d'installer la GUI de Proxmox
 - Nous choisissons d'utiliser 4Go du disque pour l'installation
 - L'adresse IP de notre Proxmox sera 172.16.0.14 qui est basée sur notre numéro de groupe. 
@@ -32,36 +32,131 @@
 - Nous mettons le FQDN hop-stu-141.ephec.lab => revoir la tournure de phrase parce que je sais pas trop comment le formuler 
 - L'avertissement d'espace faible est à ignorer
  
-5. Depuis la machine de Lucien Vervaeren, nous nous connectons à distance, grâce à une connexion RDP, à une machine dans le LAN du laboratoire. Comme nous sommes le groupe 1X, nous tapons l'adresse 193.190.65.82 :33891 dans la barre de recherche pour se connecter à la machine. 
+## 5. Depuis la machine de Lucien Vervaeren, nous nous connectons à distance, grâce à une connexion RDP, à une machine dans le LAN du laboratoire. Comme nous sommes le groupe 1X, nous tapons l'adresse 193.190.65.82 :33891 dans la barre de recherche pour se connecter à la machine. 
 
-6. Depuis la machine distante, nous nous connectons au GUI dans notre Proxmox installé au point 4. 
+## 6. Depuis la machine distante, nous nous connectons au GUI dans notre Proxmox installé au point 4. 
 
-7. Création des Linux Bridges
-- Nous sélectionnons notre hyperviseur et nous nous dirigeons dans l'onglet Network. 
-- Nous appuyons sur le bouton Créer et choisissons l'onglet Linux Bridge. Le nom de notre Linux Bridge ici sera vmbr1. 
+## 7. Création des Linux Bridges
+Il faut savoir qu'il existe déjà un Linux Bridge par défaut qui lie la VM qu'on veut à notre hyperviseur, c'est la vmbr0. Il faut donc créer des Linux Bridge qui lieront nos 3 futures VMs entre elles.
 
+### Création de la vmbr1
+Cette vmbr1 permettra de lier la future VM100 à la VM102 (fonction de routeur).
+En allant dans l'hyperviseur, dans l'onglet Network et en appuyant sur le bouton Créer, nous pouvons choisir de créer un Linux Bridge.
+- Nom : vmbr1
 ![Création Linux Bridge](https://github.com/user-attachments/assets/41811538-8446-4561-bd33-fe7d3ec18335)
 
-- Nous sauvegardons les configurations des Linux Bridges 
+Le bouton Appliquer la configuration permet de sauvegarder les modifications.
 
 ![Sauvegarde config Linux Bridge](https://github.com/user-attachments/assets/40318055-7e48-4c1a-83db-fabae3482568)
 
-- Nous créons un volume ZFS en RAID 1 => explication RAID 1 requise 
+### Création de la vmbr2
+Cette vmbr2 permettra de lier la future VM101 à la VM102.
+Mêmes configurations que pour la vmbr1 sauf que le nom est vmbr2
+
+### Création d'un volume ZFS en RAID 1
+=>  explication RAID 1 requise 
 
 ![création volume ZFS](https://github.com/user-attachments/assets/8ce19e49-2157-4cee-836a-a40c16f852d1)
 
-- Nous téléchargeons une image Linux que nous allons installer sur nos machines virtuelles 
+### Téléchargement d'une image Linux
+Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos futures VMs.
 
 ![image Linux ](https://github.com/user-attachments/assets/04cb0bce-875e-48d2-9bb5-9cb3fbcc45d3)
 
-8. Nous passons maintenant à la création des machines virtuelles 
-- Nous créons la première machine virtuelle connectée au réseau vmbr1 
-- Nous créons la deuxième machine virtuelle connectée au réseau vmbr2 
-- Nous créons la troisième machine virtuelle connectée au réseau vmbr1 et au réseau vmbr2 
+## 8. Création des machines virtuelles
 
-***
- 
-### Objectif du laboratoire 
+### Création de la VM100
+
+ - Dans l'hyperviseur, dans la barre du dessus, le bouton `Créer une VM` d'initialiser la création de la VM.
+
+ - Dans l'onglet Général : 
+   - Noeud : hyp-stu-141
+   - VM ID : 100
+   - Nom : vm0
+
+ - Dans l'onglet Système d'exploitation : 
+   - Image ISO : notre image Linux qu'on a installé auparavant dans notre Proxmox.
+
+ - Dans l'onglet Disque : 
+   - Taille de disque : 4Go
+
+ - Dans l'onglet Réseau :
+   - Pont (bridge) : vmbr1 (cela permet de lier la VM100 au Linux Bridge vmbr1 que nous avons installés avant)
+
+ - Vérification de la création de la VM100 dans l'hyperviseur
+
+### Création de la VM101
+- Même étapes que la création de la VM100 sauf : 
+ - Dans l'onglet Général : 
+   - Noeud : hyp-stu-141
+   - VM ID : 101
+   - Nom : vm1
+
+ - Dans l'onglet Réseau :
+   - Pont (bridge) : vmbr2 (cela permet de lier la VM101 au Linux Bridge vmbr2 que nous avons installés avant)
+
+### Création de la VM102
+- Même étapes que la création de la VM100 sauf : 
+ - Dans l'onglet Général : 
+   - Noeud : hyp-stu-141
+   - VM ID : 102
+   - Nom : vm2
+
+ - Dans l'onglet Réseau :
+   - Pont (bridge) : vmbr1 (cela permet de lier la VM101 au Linux Bridge vmbr1 que nous avons installés avant)
+
+## 9. Configuration des VMs
+
+### Configurations de la VM101
+- L’onglet Console permet d’accéder à l’interface Linux de la VM
+![confVM101 1](https://github.com/user-attachments/assets/f707d419-4981-47dd-b129-060c51ddea2b)
+
+- Il faut commencer par installer la GUI de Linux pour plus de confort et de simplicité d’utilisation. 
+- Choisissez la langue qui vous convient le mieux (dans notre cas c’est le Français) 
+![confVM101 2](https://github.com/user-attachments/assets/feed6c1b-5c68-41d5-b293-e746a397446f)
+- Choisissez le pays en fonction où vous résidez pour avoir les bons paramètres de fuseau horaire. 
+![confVM101 3](https://github.com/user-attachments/assets/92490bf3-a5c5-4984-8b44-381fcc423863)
+- Choisissez le clavier que vous préférez (Belge dans notre cas) 
+![clavier](https://github.com/user-attachments/assets/7dde06fe-216a-4462-9f26-149c602f785f)
+- Il faut configurer manuellement le réseau car il n’y a pas de DHCP configuré. 
+![reseau](https://github.com/user-attachments/assets/69d017d8-d161-440f-9f16-e091f1df1b9e)
+- IP de la VM100 : 192.168.1.2 (réseau VM100-VM102 = 192.168.1.0) 
+![ip reseau](https://github.com/user-attachments/assets/95146ac4-9b57-4abe-a1a9-351c39ba272e)
+- Passerelle par défaut : 192.168.1.1 
+![gateway](https://github.com/user-attachments/assets/d4eb963b-27f6-44ba-8d49-3334ed07fb30)
+- Serveur de nom : 1.1.1.1 
+![DNS](https://github.com/user-attachments/assets/e1b8232d-db17-453f-a33c-b202ebaffd44)
+- Nom du système : vm0 
+![nom_sys](https://github.com/user-attachments/assets/db0ea92b-0a40-47c1-bb58-d2e1f338ce73)
+- Nom de domaine : formation.lab 
+![domaine](https://github.com/user-attachments/assets/b3039c17-8e37-4b2c-a67c-c89f549b72a7)
+- Création d’un superutilisateur (nom + mode de passe) 
+![superutilistaeur](https://github.com/user-attachments/assets/a56d9e36-c943-4d48-9587-6566047160c7)
+- Création User (coursAdmin) 
+![utilisateur](https://github.com/user-attachments/assets/db25f878-c150-4196-8c6b-d5da85397325)
+- Création Login (coursAdmin) 
+![login](https://github.com/user-attachments/assets/5e291509-56e2-4e83-b5ec-29afbd4e805c)
+- Choix du mot de passe coursAdmin 
+![mdp_utilisateur](https://github.com/user-attachments/assets/b1ea8d8a-6efb-4df1-8ff3-b759575878b3)
+- Choix d’un disque entier pour aider au partitionnement du disque 
+![disque_entier](https://github.com/user-attachments/assets/adff4ec1-a562-4419-b3d2-ca03c6823c43)
+- Type de partitionnement : Tout dans une seule partition 
+![partitionnement](https://github.com/user-attachments/assets/7ecbf2ab-6981-4581-8449-ecb0e2fef5c9)
+- Erreur
+![erreur](https://github.com/user-attachments/assets/fa1e6c60-b463-46be-8c86-03dc7f10a540)
+- Solution à l’erreur.
+![solution](https://github.com/user-attachments/assets/dbdc1658-7051-4d25-8934-695925863bd1)
+- Installation du programme de démarrage GRUB sur le disque principal : GRUB permet à démarrer le système d’exploitation dans le cas où la machine ne détecte pas le système d’exploitation de base 
+![GRUB](https://github.com/user-attachments/assets/7941f910-82c0-4c5d-9826-918415ebdb5a)
+- Choix manuels du chemin de l’installation de GRUB 
+![chemin_GRUB](https://github.com/user-attachments/assets/58f2a2aa-75d6-40a8-ace4-04f216e3c10c)
+- Le chemin de l’installation de GRUB est /dev/sda 
+![chemin](https://github.com/user-attachments/assets/ff7ef9b5-8e32-4afd-8b5a-a57878b2f1ee)
+
+
+
+# Objectif du laboratoire 
+
 1. L'objectif de ce laboratoire est que la machine virtuelle 3 soit utilisée comme routeur afin que la machine 1 puisse communiquer avec la machine 2
 2. Nous allons maintenant vérifier l'interconnexion entre les machines virtuelles via des pings 
 - Ping depuis la machine virtuelle 3 vers la machine virtuelle 2
