@@ -32,9 +32,11 @@
 - Nous mettons le FQDN hop-stu-141.ephec.lab => revoir la tournure de phrase parce que je sais pas trop comment le formuler 
 - L'avertissement d'espace faible est à ignorer
  
-## 5. Depuis la machine de Lucien Vervaeren, nous nous connectons à distance, grâce à une connexion RDP, à une machine dans le LAN du laboratoire. Comme nous sommes le groupe 1X, nous tapons l'adresse 193.190.65.82 :33891 dans la barre de recherche pour se connecter à la machine. 
+## 5. Connexion RDP
+Depuis la machine de Lucien Vervaeren, nous nous connectons à distance, grâce à une connexion RDP, à une machine dans le LAN du laboratoire. Comme nous sommes le groupe 1X, nous tapons l'adresse 193.190.65.82 :33891 dans la barre de recherche pour se connecter à la machine. 
 
-## 6. Depuis la machine distante, nous nous connectons au GUI dans notre Proxmox installé au point 4. 
+## 6. Connexion GUI Proxmox
+Depuis la machine distante, nous nous connectons au GUI dans notre Proxmox installé au point 4. 
 
 ## 7. Création des Linux Bridges
 Il faut savoir qu'il existe déjà un Linux Bridge par défaut qui lie la VM qu'on veut à notre hyperviseur, c'est la vmbr0. Il faut donc créer des Linux Bridge qui lieront nos 3 futures VMs entre elles.
