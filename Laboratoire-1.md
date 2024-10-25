@@ -74,21 +74,34 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
 
  - Dans l'hyperviseur, dans la barre du dessus, le bouton `Créer une VM` d'initialiser la création de la VM.
 
+![image](https://github.com/user-attachments/assets/5edb0db1-39c7-420b-bdbf-33ed08f1e9e2)
+
  - Dans l'onglet Général : 
    - Noeud : hyp-stu-141
    - VM ID : 100
    - Nom : vm0
 
+![image 2](https://github.com/user-attachments/assets/c5b2f7ae-b64e-41f0-ab78-d1a785b0f9a4)
+
+
  - Dans l'onglet Système d'exploitation : 
    - Image ISO : notre image Linux qu'on a installé auparavant dans notre Proxmox.
+
+![image 3](https://github.com/user-attachments/assets/4b3b230e-97fe-4507-9fd0-797e06e8dae6)
 
  - Dans l'onglet Disque : 
    - Taille de disque : 4Go
 
+![image 4](https://github.com/user-attachments/assets/2d692b52-607e-41d7-9c0c-45126baf9a34)
+
  - Dans l'onglet Réseau :
    - Pont (bridge) : vmbr1 (cela permet de lier la VM100 au Linux Bridge vmbr1 que nous avons installés avant)
 
+![image 5](https://github.com/user-attachments/assets/13aaade7-8b09-4f7a-a64c-8300bca6eb3f)
+
  - Vérification de la création de la VM100 dans l'hyperviseur
+
+![image 6](https://github.com/user-attachments/assets/592f6f49-90be-460a-8336-4302e29a6997)
 
 ### Création de la VM101
 - Même étapes que la création de la VM100 sauf : 
