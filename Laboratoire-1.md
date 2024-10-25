@@ -95,7 +95,7 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
 ![image 4](https://github.com/user-attachments/assets/2d692b52-607e-41d7-9c0c-45126baf9a34)
 
  - Dans l'onglet Réseau :
-   - Pont (bridge) : vmbr1 (cela permet de lier la VM100 au Linux Bridge vmbr1 que nous avons installés avant)
+   - Pont (bridge) : vmbr0 (cela permet de lier la VM100 au Linux Bridge vmbr1 que nous avons installés avant)
 
 ![image 5](https://github.com/user-attachments/assets/13aaade7-8b09-4f7a-a64c-8300bca6eb3f)
 
