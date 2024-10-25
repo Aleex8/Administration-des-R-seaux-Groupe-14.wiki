@@ -1,9 +1,45 @@
 # Laboratoire 1
------
 - Voici notre rapport concernant le premier laboratoire du cours d'administration des réseaux. 
------
+***
+
 ### Fonctionnement de Proxmox dans notre infrastructure 
 - Proxmox va nous servir à interconnecter les machines virtuelles entre elles mais aussi avec le réseau extérieur. Dans le cadre de ce laboratoire, nous allons seulement utiliser un Linux Bridge qui correspond à un switch virtuel. 
------
+
 ### Étapes 
--
+1. Nous nous connectons à l'hyperviseur 1 via le site https://hyp-01.lssystem.be
+2. Nous écrivons notre nom d'utilisateur (basé sur notre numéro de groupe) stu14 ainsi que le mot de passe Test123
+3. Nous changeons le mot de passe et en créons un personnalisé
+4. Installation de Proxmox
+- Nous n'avons accès qu'à une seule machine virtuelle. Nous allons donc aller dessus pour accéder à la console et commencer l'installation GUI afin d'installer la GUI de Proxmox
+- Nous choisissons d'utiliser 4Go du disque pour l'installation
+- Nous y mettons l'adresse IP 172.16.0.16/24 (basé sur le numéro de notre groupe)
+- Nous mettons comme passerelle par défaut l'adresse IP 172.16.0.1
+- Nous utilisons comme DNS l'adresse IP 1.1.1.1
+- Nous mettons le FQDN hop-stu-141.ephec.lab => revoir la tournure de phrase parce que je sais pas trop comment le formuler 
+- Nous ignorons l'avertissement d'espace faible 
+5. Depuis la machine de Lucien Vervaeren, nous nous connectons à distance, grâce à une connexion RDP, à une machine dans le LAN du laboratoire. Comme nous sommes le groupe 1X, nous tapons l'adresse 193.190.65.82 :33891 dans la barre de recherche pour se connecter à la machine. 
+6. Depuis la machine distante, nous nous connectons au GUI dans notre Proxmox installé au point 4. 
+7. Création des Linux Bridges
+- Nous sélectionnons notre hyperviseur et nous nous dirigeons dans l'onglet Network. 
+- Nous appuyons sur le bouton Créer et choisissons l'onglet Linux Bridge
+- Nous sauvegardons les configurations des Linux Bridges 
+- Nous créons un volume ZFS en RAID 1 => explication RAID 1 requise 
+- Nous téléchargeons une image Linux que nous allons installer sur nos machines virtuelles 
+8. Nous passons maintenant à la création des machines virtuelles 
+- Nous créons la première machine virtuelle connectée au réseau vmbr1 
+- Nous créons la deuxième machine virtuelle connectée au réseau vmbr2 
+- Nous créons la troisième machine virtuelle connectée au réseau vmbr1 et au réseau vmbr2 
+
+***
+ 
+### Objectif du laboratoire 
+1. L'objectif de ce laboratoire est que la machine virtuelle 3 soit utilisée comme routeur afin que la machine 1 puisse communiquer avec la machine 2
+2. Nous allons maintenant vérifier l'interconnexion entre les machines virtuelles via des pings 
+- Ping depuis la machine virtuelle 3 vers la machine virtuelle 2
+- Ping depuis la machine virtuelle 2 vers la machine virtuelle 1
+- Ping depuis la machine virtuelle 1 vers la machine virtuelle 2
+- Ping depuis la machine virtuelle 2 vers la machine virtuelle 1
+3. Nous allons maintenant vérifier que nos machines virtuelles aient bien accès à Internet
+- Ping depuis la machine virtuelle 3 vers Internet 
+- Ping depuis la machine virtuelle 2 vers Internet
+- Ping depuis la machine virtuelle 1 vers Internet 
