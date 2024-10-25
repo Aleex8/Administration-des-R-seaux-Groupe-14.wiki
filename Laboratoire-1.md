@@ -81,7 +81,7 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
    - VM ID : 100
    - Nom : vm0
 
-![image 2](https://github.com/user-attachments/assets/c5b2f7ae-b64e-41f0-ab78-d1a785b0f9a4)
+![image_2](https://github.com/user-attachments/assets/c062cba1-2a2b-4cd2-a382-8021b9985880)
 
 
  - Dans l'onglet Système d'exploitation : 
