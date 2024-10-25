@@ -15,3 +15,5 @@
 
 - Nous ajoutons une autre carte réseau afin de se connecter au Linux Bridge vmbr2
 
+
+10. Configuration du hardware
