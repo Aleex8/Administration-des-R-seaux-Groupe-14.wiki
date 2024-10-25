@@ -16,4 +16,10 @@
 - Nous ajoutons une autre carte réseau afin de se connecter au Linux Bridge vmbr2
 
 
-10. Configuration du hardware
+# Explication du schéma 
+
+Notre infrastructure est composé d'un hyperviseur (HYP-01) lié par un routeur vers l'extérieur. Pour parvenir de l'extérieur à notre hyperviseur, il faut passer par un Firewall, mais pour l'éviter il est possible, pour l'instant nous passons par un Jump, cela permet d'éviter les restrictions du Firewall.
+Dans notre hyperviseur, nous avons créer la VM102, qui est lié vers l'extérieur, ainsi que les VM100 et VM101, qui sont chacune liée à la VM102, qui fait office de routeur pour accéder à Internet.
+
+
+
