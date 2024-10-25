@@ -218,8 +218,8 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
 
 ### Configuration de la vm102
 - La configuration est la même que la configuration de la vm100 mais diffère quand même sur quelques points : 
-- L'adresse IP de la VM102 est 192.168.2.2 => 
-- L'adresse IP de la passerelle par défaut est 192.168.1.1
+- L'adresse IP de la VM102 est 192.168.2.2 => !! IP à vérifier !!
+- L'adresse IP de la passerelle par défaut est 192.168.1.1 => !! IP à vérifier !!
 - Le nom du système est vm2
 - Nous ajoutons une carte réseaux afin de se connecter au Linux Bridge vmbr1
 
