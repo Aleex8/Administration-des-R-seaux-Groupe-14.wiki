@@ -6,11 +6,14 @@
 - Proxmox va nous servir à interconnecter les machines virtuelles entre elles mais aussi avec le réseau extérieur. Dans le cadre de ce laboratoire, nous allons seulement utiliser un Linux Bridge qui correspond à un switch virtuel. 
 
 # Étapes 
-## 1.La connexion à l'hyperviseur se fait via le site https://hyp-01.lssystem.be
+## 1.La connexion à l'hyperviseur 
+- La connexion à l'hyperviseur se fait via le site https://hyp-01.lssystem.be
 
-## 2. Pour nous connecter, nous utilisons comme nom d'utilisateur "st14" basé sur numéro de groupe et le mot de passe par défaut "Test123"
+## 2. Nom d'utilisateur et mot de passe 
+- Pour nous connecter, nous utilisons comme nom d'utilisateur "st14" basé sur numéro de groupe et le mot de passe par défaut "Test123"
 
-## 3. Pour des raisons de sécurité, nous avons changé notre mot de passe. 
+## 3. Changement de mot de passe 
+- Pour des raisons de sécurité, nous avons changé notre mot de passe. 
 
 ## 4. Installation de Proxmox
 - Nous n'avons accès qu'à une seule machine virtuelle. Nous allons donc aller dessus pour accéder à la console et commencer l'installation GUI afin d'installer la GUI de Proxmox
@@ -114,46 +117,102 @@ Télécharger l'image Linux sur notre proxmox va pouvoir installer Linux sur nos
 ![confVM101 1](https://github.com/user-attachments/assets/f707d419-4981-47dd-b129-060c51ddea2b)
 
 - Il faut commencer par installer la GUI de Linux pour plus de confort et de simplicité d’utilisation. 
-- Choisissez la langue qui vous convient le mieux (dans notre cas c’est le Français) 
+- Choisissez la langue qui vous convient le mieux (dans notre cas c’est le Français)
+ 
 ![confVM101 2](https://github.com/user-attachments/assets/feed6c1b-5c68-41d5-b293-e746a397446f)
+
 - Choisissez le pays en fonction où vous résidez pour avoir les bons paramètres de fuseau horaire. 
+
 ![confVM101 3](https://github.com/user-attachments/assets/92490bf3-a5c5-4984-8b44-381fcc423863)
+
 - Choisissez le clavier que vous préférez (Belge dans notre cas) 
+
 ![clavier](https://github.com/user-attachments/assets/7dde06fe-216a-4462-9f26-149c602f785f)
+
 - Il faut configurer manuellement le réseau car il n’y a pas de DHCP configuré. 
+
 ![reseau](https://github.com/user-attachments/assets/69d017d8-d161-440f-9f16-e091f1df1b9e)
+
 - IP de la VM100 : 192.168.1.2 (réseau VM100-VM102 = 192.168.1.0) 
+
 ![ip reseau](https://github.com/user-attachments/assets/95146ac4-9b57-4abe-a1a9-351c39ba272e)
+
 - Passerelle par défaut : 192.168.1.1 
+
 ![gateway](https://github.com/user-attachments/assets/d4eb963b-27f6-44ba-8d49-3334ed07fb30)
+
 - Serveur de nom : 1.1.1.1 
+
 ![DNS](https://github.com/user-attachments/assets/e1b8232d-db17-453f-a33c-b202ebaffd44)
+
 - Nom du système : vm0 
+
 ![nom_sys](https://github.com/user-attachments/assets/db0ea92b-0a40-47c1-bb58-d2e1f338ce73)
+
 - Nom de domaine : formation.lab 
+
 ![domaine](https://github.com/user-attachments/assets/b3039c17-8e37-4b2c-a67c-c89f549b72a7)
+
 - Création d’un superutilisateur (nom + mode de passe) 
+
 ![superutilistaeur](https://github.com/user-attachments/assets/a56d9e36-c943-4d48-9587-6566047160c7)
+
 - Création User (coursAdmin) 
+
 ![utilisateur](https://github.com/user-attachments/assets/db25f878-c150-4196-8c6b-d5da85397325)
+
 - Création Login (coursAdmin) 
+
 ![login](https://github.com/user-attachments/assets/5e291509-56e2-4e83-b5ec-29afbd4e805c)
+
 - Choix du mot de passe coursAdmin 
+
 ![mdp_utilisateur](https://github.com/user-attachments/assets/b1ea8d8a-6efb-4df1-8ff3-b759575878b3)
+
 - Choix d’un disque entier pour aider au partitionnement du disque 
+
 ![disque_entier](https://github.com/user-attachments/assets/adff4ec1-a562-4419-b3d2-ca03c6823c43)
-- Type de partitionnement : Tout dans une seule partition 
+
+- Type de partitionnement : Tout dans une seule partition
+ 
 ![partitionnement](https://github.com/user-attachments/assets/7ecbf2ab-6981-4581-8449-ecb0e2fef5c9)
+
 - Erreur
+
 ![erreur](https://github.com/user-attachments/assets/fa1e6c60-b463-46be-8c86-03dc7f10a540)
+
 - Solution à l’erreur.
+
 ![solution](https://github.com/user-attachments/assets/dbdc1658-7051-4d25-8934-695925863bd1)
+
 - Installation du programme de démarrage GRUB sur le disque principal : GRUB permet à démarrer le système d’exploitation dans le cas où la machine ne détecte pas le système d’exploitation de base 
+
 ![GRUB](https://github.com/user-attachments/assets/7941f910-82c0-4c5d-9826-918415ebdb5a)
+
 - Choix manuels du chemin de l’installation de GRUB 
+
 ![chemin_GRUB](https://github.com/user-attachments/assets/58f2a2aa-75d6-40a8-ace4-04f216e3c10c)
+
 - Le chemin de l’installation de GRUB est /dev/sda 
+
 ![chemin](https://github.com/user-attachments/assets/ff7ef9b5-8e32-4afd-8b5a-a57878b2f1ee)
+
+### Configuration de la vm101
+- la configuration est la même que la configuration de la vm100 mais diffère sur quelques points quand même : 
+- L'adresse IP de la VM101 est 192.168.2.2
+- L'adresse IP de la passerelle par défaut est 192.168.2.1 
+- Le nom du système est vm1
+
+### Configuration de la vm102
+- La configuration est la même que la configuration de la vm100 mais diffère quand même sur quelques points : 
+- L'adresse IP de la VM102 est 192.168.2.2 => 
+- L'adresse IP de la passerelle par défaut est 192.168.1.1
+- Le nom du système est vm2
+- Nous ajoutons une carte réseaux afin de se connecter au Linux Bridge vmbr1
+
+![Ajout carte réseau vm3 vmbr1](https://github.com/user-attachments/assets/891371bf-c0bc-484d-9115-c77b0eaa3ff8)
+
+- Nous ajoutons une autre carte réseau afin de se connecter au Linux Bridge vmbr2
 
 
 
