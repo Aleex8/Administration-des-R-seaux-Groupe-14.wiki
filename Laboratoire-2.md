@@ -5,7 +5,13 @@
 3. Une des interfaces à désormais un MTU de 9.000
 
 ## Préparation du réseau
+
 #### Création des nouveaux Linux Bridge
+Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de nos 2 hyperviseurs, nous avons fait un tableau montrant, pour chaque carte réseaux, son adresse MAC, sa dénomination sous Linux et le Bridge Linux associé à la carte réseaux : 
+
+![Tableau Hyperviseurs drawio](https://github.com/user-attachments/assets/072d281e-2c5b-444b-aa6e-02df959add91)
+
+
 ##### Premier Bridge : SAN 
 - Attribution des adresses IP 10.250.1.14 (hyp-stu-141) et 10.250.1.214 (hyp-stu-142)
 - Liaison avec l'interface physique connectée au réseau SAN 
