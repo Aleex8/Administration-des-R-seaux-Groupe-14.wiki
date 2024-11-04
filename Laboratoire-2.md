@@ -1,4 +1,4 @@
-#### Étudiants du Groupe 14 ayant participé au Laboratoire 1 : 
+#### Étudiants du Groupe 14 ayants participés au Laboratoire 1 : 
 - Delferiere Guillaume
 - Vervaeren Lucien
 - Brugger Alexandre
