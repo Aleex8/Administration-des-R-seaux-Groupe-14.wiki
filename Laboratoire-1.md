@@ -1,5 +1,11 @@
 
 - Voici notre rapport concernant le premier laboratoire du cours d'administration des réseaux. 
+
+Étudiants du Groupe 14 ayant participé au Laboratoire 1 : 
+- Delferiere Guillaume
+- Vervaeren Lucien
+- Brugger Alexandre
+
 ***
 
 # Notre infrastructure
