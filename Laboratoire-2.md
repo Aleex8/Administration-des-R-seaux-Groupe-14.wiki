@@ -111,9 +111,9 @@ Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de n
 - Choix du disque iSCI comme stockage de base
 - Choix du volume de base portant le numéro de notre groupe (14)
 - Option "partagé" cochée 
-- Vérif
+- Vérification que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
 <img width="1186" alt="config LVM" src="https://github.com/user-attachments/assets/5c54de4c-55eb-4de2-8f8f-9adec966df8e">
-ication que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
+
 
 #### Tableau de stockage du Cluster
 <img width="915" alt="tableau stockage" src="https://github.com/user-attachments/assets/8f39a878-dd07-4246-b0ad-bb07fa811b1f">
