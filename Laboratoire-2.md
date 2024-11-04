@@ -7,18 +7,49 @@
 ## Préparation du réseau
 #### Création des nouveaux Linux Bridge
 ##### Premier Bridge : SAN 
-- Attribution des adresses IP 10.250.14.14 et 10.250.14.214
+- Attribution des adresses IP 10.250.14.14 (hyp-stu-141) et 10.250.14.214 (hyp-stu-142)
 - Liaison avec l'interface physique connectée au réseau SAN 
 - MTU de 9.000
+
+![config san hyp01](https://github.com/user-attachments/assets/f21e2928-5ab0-443f-9326-546fa72e761c)
+
+![config san hyp02](https://github.com/user-attachments/assets/46764150-dd2e-4dae-8a2d-3e9576dcc5f7)
+
+
 ##### Deuxième Bridge : MIGRATION
-- Attribution des adresses IP 10.250.14.14 et 10.250.14.214
+- Attribution des adresses IP 10.250.14.14 (hyp-stu-141) et 10.250.14.214 (hyp-stu-142)
 - Liaison avec l'interface connectée au réseau MIG
-##### Troisième Bridge
+
+![config mig hyp01](https://github.com/user-attachments/assets/c0bdc166-3154-4dde-a347-ecdc93c3229d)
+
+![config mig hyp02](https://github.com/user-attachments/assets/897fcda2-abf3-48c4-8dc7-716853a584fb)
+
+
+##### Troisième Bridge 
 - Aucune attribution d'adresse IP 
 - Activation des VLANs
 - Liaison avec l'interface physique connectée au réseau LAN 
+
+![config lan hyp01](https://github.com/user-attachments/assets/b352da0c-5a4f-4a0b-ac50-4bb5539a10ff)
+
+![config lan hyp02](https://github.com/user-attachments/assets/244f5eae-a1e5-4bcf-9dd1-9847512f159e)
+
+### Ne pas oublier, après chaque étape d'appliquer les modifications comme ceci : 
+
+![applications des modifications](https://github.com/user-attachments/assets/0c304614-e206-43e6-833e-2790ec8be65a)
+
 #### Visualisation de la configuration du réseau 
-=> montrer un screen du réseau
+
+- pour le hyp-stu-141 : 
+
+![image](https://github.com/user-attachments/assets/2b242b6e-0e16-4f3e-a5df-a2de8f0a19ac)
+
+
+- pour le hyp-stu-142 : 
+
+![image](https://github.com/user-attachments/assets/2f5fd130-49d1-42e1-bf84-b34959c1cd46)
+
+
 
 ## Création du Cluster 
 ##### Création du premier cluster dans le premier hyperviseur
