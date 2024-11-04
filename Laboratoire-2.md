@@ -1,7 +1,7 @@
-## Etudiants ayant travaillés sur le tp : 
+#### Étudiants du Groupe 14 ayant participé au Laboratoire 1 : 
 - Delferiere Guillaume
-- Brugger Alexandre
 - Vervaeren Lucien
+- Brugger Alexandre
 
 ## Les légères modifications apportées par les professeurs depuis le TP01 d'après le document donné sur le laboratoire 2
 #### Changement de l'interface des machines virtuelles proxmox : 
