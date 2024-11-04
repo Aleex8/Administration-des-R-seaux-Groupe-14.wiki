@@ -102,13 +102,13 @@ Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de n
 ## Configuration du SAN
 ##### Création d'un nouvel espace de stockage iSCSI
 - Adresse IP du portail : 10.250.1.1
-- Vérification que Nodes est bien mis sur "All (no restrictions)"
-- Choix de la Target correspondant à notre groupe 
+- Vérification que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
+- Choix de l'option "Cible" correspondant à notre groupe 
 ##### Création d'un nouveau LVM au niveau du datacenter
 - Choix du disque iSCI comme stockage de base
 - Choix du volume de base portant le numéro de notre groupe (14)
-- Option shared cochée
-- Vérification que Nodes est bien mis sur "All (no restrictions)"
+- Option "partagé" cochée 
+- Vérification que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
 
 ## Validation
 ##### Migration des machines virtuelles pour les répartir entre nos hyperviseurs
