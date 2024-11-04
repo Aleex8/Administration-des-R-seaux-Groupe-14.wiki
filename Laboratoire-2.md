@@ -104,11 +104,20 @@ Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de n
 - Adresse IP du portail : 10.250.1.1
 - Vérification que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
 - Choix de l'option "Cible" correspondant à notre groupe 
+<img width="1170" alt="config stockage ISCSI" src="https://github.com/user-attachments/assets/8db77670-944e-497c-acd9-f2d496a20694">
+
+
 ##### Création d'un nouveau LVM au niveau du datacenter
 - Choix du disque iSCI comme stockage de base
 - Choix du volume de base portant le numéro de notre groupe (14)
 - Option "partagé" cochée 
-- Vérification que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
+- Vérif
+<img width="1186" alt="config LVM" src="https://github.com/user-attachments/assets/5c54de4c-55eb-4de2-8f8f-9adec966df8e">
+ication que l'option "Noeuds" est bien mis sur "Tous (sans restrictions)"
+
+#### Tableau de stockage du Cluster
+<img width="915" alt="tableau stockage" src="https://github.com/user-attachments/assets/8f39a878-dd07-4246-b0ad-bb07fa811b1f">
+
 
 ## Validation
 ##### Migration des machines virtuelles pour les répartir entre nos hyperviseurs
