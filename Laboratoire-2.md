@@ -67,11 +67,37 @@ Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de n
 
 ## Création du Cluster 
 ##### Création du premier cluster dans le premier hyperviseur
+
 - Nommage du cluster : cluster-14
 - Choix du bridge MIGRATION pour joindre le cluster network
+
+![configuration cluster-14 hyp01 avec migration](https://github.com/user-attachments/assets/11159da0-4d51-4e23-b729-593bfff83425)
+
 ##### Récupération des informations pour joindre le cluster 
+
+![récuperer les informations cluster](https://github.com/user-attachments/assets/99f61b78-a13c-4030-8c12-bef2e6a77ddb)
+
+![copie informations pour joindre le cluster](https://github.com/user-attachments/assets/5fdd3e3e-1034-425f-a675-52aa921324c1)
+
+
 ##### Utilisation des informations récupérées au point précédent pour joindre le cluster depuis le second hyperviseur
+- accéder à l'interface pour rejoindre un cluster depuis l'hyp-stu-142
+
+![hyp02_rejoindre_cluster](https://github.com/user-attachments/assets/b8895ed2-4165-46b6-b012-764407f85c40)
+
+- Coller les informations dans les cadres soulignés en rouge, ensuite introduire le mot de passe de connexion à l'hyp-stu-141 et choisir le bridge "migration" de l'hyp-stu-142 dans les encadrés verts
+
+![rejoindre_cluster_avec_hyp_02](https://github.com/user-attachments/assets/ee5b590c-0d5a-49d6-8e8c-e05429139a79)
+
+- On peut voir via l'affichage que l'hyp-stu-142 a réussi à rejoindre le cluster
+
+![rejoindre_cluster_ok](https://github.com/user-attachments/assets/7e056a3f-bc44-4386-95fd-45f31a0c0a0d)
+
+
 ##### Configuration du cluster pour utiliser le réseau MIGRATION quand le cluster migre des machines
+
+![réseau migration](https://github.com/user-attachments/assets/5adbf95d-0da5-44c8-9a9b-70116362b2c8)
+
 
 ## Configuration du SAN
 ##### Création d'un nouvel espace de stockage iSCSI
