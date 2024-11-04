@@ -7,7 +7,7 @@
 ## Préparation du réseau
 #### Création des nouveaux Linux Bridge
 ##### Premier Bridge : SAN 
-- Attribution des adresses IP 10.250.14.14 (hyp-stu-141) et 10.250.14.214 (hyp-stu-142)
+- Attribution des adresses IP 10.250.1.14 (hyp-stu-141) et 10.250.1.214 (hyp-stu-142)
 - Liaison avec l'interface physique connectée au réseau SAN 
 - MTU de 9.000
 
