@@ -1,4 +1,4 @@
-# Etudiants ayant travaillés sur le tp : 
+## Etudiants ayant travaillés sur le tp : 
 - Delferiere Guillaume
 - Brugger Alexandre
 - Vervaeren Lucien
