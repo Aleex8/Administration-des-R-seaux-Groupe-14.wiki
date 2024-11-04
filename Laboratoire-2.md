@@ -25,7 +25,7 @@
 ![config mig hyp02](https://github.com/user-attachments/assets/897fcda2-abf3-48c4-8dc7-716853a584fb)
 
 
-##### Troisième Bridge 
+##### Troisième Bridge : LAN
 - Aucune attribution d'adresse IP 
 - Activation des VLANs
 - Liaison avec l'interface physique connectée au réseau LAN 
