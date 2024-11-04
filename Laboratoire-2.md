@@ -3,6 +3,8 @@
 - Vervaeren Lucien
 - Brugger Alexandre
 
+***
+
 ## Les légères modifications apportées par les professeurs depuis le TP01 d'après le document donné sur le laboratoire 2
 #### Changement de l'interface des machines virtuelles proxmox : 
 1. L'interface attachée au bridge LAN est désormais attachée au bridge mgmt. Cela permet d'avoir une interface physique dédié au management du proxmox et donc augmente la sécurité
