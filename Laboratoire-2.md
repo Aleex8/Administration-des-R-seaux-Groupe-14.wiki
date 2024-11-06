@@ -124,5 +124,16 @@ Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de n
 ##### Vérification de l'inter-communication 
 - Vérification de la communication entre nos deux machines via un ping 
 - Déplacement de l'interface entre nos deux machines vers le nouveau Linux Bridge LAN
+
+![migration lan show](https://github.com/user-attachments/assets/7f7f8081-7bbd-4199-81c2-1584a3d5f65d)
+
+![Screen bridge lan migration vm](https://github.com/user-attachments/assets/2caeacd6-d04b-4695-bd55-705d83db8df2)
+
+Voici comment la carte réseau net0 de chaque vm devraient être configurées (MAC adresses différentes bien évidemment)
+
+
+***
+
 - Migration d'une de nos deux machines vers le nouvel hyperviseur (nouveau LVM comme espace de stockage de destination)
-- Vérification de la communication entre nos deux machines via un ping 
+- Vérification de la communication entre nos deux machines via un ping [VM100 (HYP-STU-142) vers VM102 (HYP-STU-141)]
+![image](https://github.com/user-attachments/assets/98bfd1c8-1f16-4db3-a7c3-a8adb71e8266)
