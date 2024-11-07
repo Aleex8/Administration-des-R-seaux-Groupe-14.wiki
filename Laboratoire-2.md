@@ -132,8 +132,13 @@ Afin de nous aider dans la conception des nouveau Linux Bridge, pour chacun de n
 Voici comment la carte réseau net0 de chaque vm devraient être configurées (MAC adresses différentes bien évidemment)
 
 
-***
-
 - Migration d'une de nos deux machines vers le nouvel hyperviseur (nouveau LVM comme espace de stockage de destination)
+<img width="532" alt="Screenshot 2024-11-06 at 14 44 51" src="https://github.com/user-attachments/assets/2fd5342d-539a-457b-96a3-d899b7553e32">
+
+Dans le cas de notre photo, c'est un screen montrant comment migrer la VM 101 vers notre hyperviseur `hyp-stu-142` mais noous avions déjà migrer notre VM 100 vers notre hyperviseur `hyp-stu-142`. Voici un screen verifiant que notre VM 100 a bine migrer vers notre hyperviseur `hyp-stu-142`.
+
+<img width="269" alt="confirmation migration" src="https://github.com/user-attachments/assets/3b8a7f74-1297-479f-a7ef-f2a8c8d0426c">
+
+
 - Vérification de la communication entre nos deux machines via un ping [VM100 (HYP-STU-142) vers VM102 (HYP-STU-141)]
 ![image](https://github.com/user-attachments/assets/98bfd1c8-1f16-4db3-a7c3-a8adb71e8266)
