@@ -5,6 +5,18 @@
 
 ## Prérequis 
 Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous allons modifier le stockage en créant un nouvel espace de stockage de type Directory dans l'hyperviseur et dans le Datacenter. 
+- Suppression du disque ZFS dans nos deux hyperviseurs 
+
+![suppression disque ZFS](https://github.com/user-attachments/assets/d72d12fc-6600-4a2a-a723-3de3cbc0f6eb)
+
+![pop up suppression disque ZFS](https://github.com/user-attachments/assets/3b2a6808-235f-4af4-a0fb-7c89b06518c9)
+
+- Création des répertoires "ISO" dans nos hyperviseurs
+
+![Création répertoire premier hyperviseur](https://github.com/user-attachments/assets/98a64f28-b8bb-40dc-90a2-2f563d16c1a3)
+
+![pop up création répertoire](https://github.com/user-attachments/assets/3c2f7bcf-22bb-4209-9b64-1968c50cb9d1)
+
 
 ## Installation de Windows
 - Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client
