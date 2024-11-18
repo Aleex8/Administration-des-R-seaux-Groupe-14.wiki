@@ -33,3 +33,9 @@ Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous 
 - Création d'un groupe "Étudiant"
 ##### Ajout d'un utilisateur au groupe 
 - Ajout de l'utilisateur "Groupe14" au groupe "Étudiant"
+##### Sur le poste client sous Windows 
+- Configuration du serveur AD en serveur DNS 
+- Jointure du domaine créé précédemment (on retrouve notre machine dans la console ADUC du serveur qu'on déplace dans l'OU "Ordinateurs"
+- Vérification de la connexion sur le poste client du compte utilisateur "Groupe14"
+
+## Gestion de domaine
