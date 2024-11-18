@@ -19,7 +19,20 @@ Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous 
 
 
 ## Installation de Windows
-- Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client
+##### Téléchargement de l'image Windows Server 2022 et de virtio sur nos hyperviseurs qui nous servirons à créer nos VMs
+
+- Téléchargement du fichier ISO 
+
+![Téléchargement du fichier ISO](https://github.com/user-attachments/assets/7af1a4e6-0ce5-4f6a-9cd2-4191bda7bff3)
+
+![pop up téléchargement ISO ](https://github.com/user-attachments/assets/9285d4c2-9017-43b2-ae79-472c303a49f4)
+
+- Téléchargement du matériel virtuel virtio qui possède des drivers que nous aurons besoins
+
+![Téléchargement virtio](https://github.com/user-attachments/assets/ae66fbe5-b7ef-4dc8-be1b-4ed5f33f8fd0)
+
+Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client. 
+
 - (à voir si on a installé le firewall, on l'utilise pour séparer nos VLANs sinon on utilise notre routeur Linux)
 
 ## Configuration du domaine 
