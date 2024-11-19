@@ -18,7 +18,7 @@ Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous 
 ![pop up création répertoire](https://github.com/user-attachments/assets/3c2f7bcf-22bb-4209-9b64-1968c50cb9d1)
 
 
-## Installation de Windows
+## Téléchargement Fichiers
 ##### Téléchargement de l'image Windows Server 2022 et de virtio sur nos hyperviseurs qui nous servirons à créer nos VMs
 
 - Téléchargement du fichier ISO 
@@ -31,26 +31,12 @@ Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous 
 
 ![Téléchargement virtio](https://github.com/user-attachments/assets/ae66fbe5-b7ef-4dc8-be1b-4ed5f33f8fd0)
 
-Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client.
+## Création de la machine virtuelle sous Windows 
+La création et la configuration de nos deux machines virtuelles, qui nous serviront de client et de serveur, suivront la procédure décrite via ce lien : https://github.com/Aleex8/Administration-des-R-seaux-Groupe-14/wiki/Création-d'une-machine-virtuelle-sous-Windows-Server-2022
 
-##### Création de la machine virtuelle sous Windows 
-- Configuration des paramètres généraux de la machine virtuelle
-<img width="642" alt="Création de la machine virtuelle" src="https://github.com/user-attachments/assets/8a2806de-52d2-4034-b802-14130a2577f8">
+## Installation de Windows Server 2022
+L'installation et la configuration de Windows Server 2022 sur nos deux machines virtuelle suivront la procédure décrite via ce lien : 
 
-- Configuration des paramètres du système d'exploitation de la machine virtuelle
-<img width="641" alt="création OS machine virtuelle " src="https://github.com/user-attachments/assets/4b0a20ce-5921-441e-aa3c-b0757d72681c">
-
-- Configuration des paramètres "Système" de la machine virtuelle
-
-- Configuration des paramètres des disques de la machine virtuelle 
-
-- Configuration des paramètres du processeur de la machine virtuelle 
-
-- Configuration des paramètres de la mémoire de la machine virtuelle 
-
-- Configuration des paramètres réseau de la machine virtuelle 
-
-- (à voir si on a installé le firewall, on l'utilise pour séparer nos VLANs sinon on utilise notre routeur Linux)
 
 ## Configuration du domaine 
 ##### Configuration de notre Domain Controller sur notre première VM
