@@ -33,11 +33,22 @@ Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous 
 
 Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client.
 
-- Création de la machine virtuelle sous Windows 
-
+##### Création de la machine virtuelle sous Windows 
+- Configuration des paramètres généraux de la machine virtuelle
 <img width="642" alt="Création de la machine virtuelle" src="https://github.com/user-attachments/assets/8a2806de-52d2-4034-b802-14130a2577f8">
 
+- Configuration des paramètres du système d'exploitation de la machine virtuelle
 <img width="641" alt="création OS machine virtuelle " src="https://github.com/user-attachments/assets/4b0a20ce-5921-441e-aa3c-b0757d72681c">
+
+- Configuration des paramètres "Système" de la machine virtuelle
+
+- Configuration des paramètres des disques de la machine virtuelle 
+
+- Configuration des paramètres du processeur de la machine virtuelle 
+
+- Configuration des paramètres de la mémoire de la machine virtuelle 
+
+- Configuration des paramètres réseau de la machine virtuelle 
 
 - (à voir si on a installé le firewall, on l'utilise pour séparer nos VLANs sinon on utilise notre routeur Linux)
 
