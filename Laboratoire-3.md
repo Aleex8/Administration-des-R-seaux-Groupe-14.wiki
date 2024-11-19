@@ -31,7 +31,13 @@ Comme énoncé dans le document donné afin de réaliser le laboratoire 3, nous 
 
 ![Téléchargement virtio](https://github.com/user-attachments/assets/ae66fbe5-b7ef-4dc8-be1b-4ed5f33f8fd0)
 
-Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client. 
+Installation de Windows Server 2022 sur deux VMs qui seront notre serveur et notre client.
+
+- Création de la machine virtuelle  
+
+<img width="642" alt="Création de la machine virtuelle" src="https://github.com/user-attachments/assets/8a2806de-52d2-4034-b802-14130a2577f8">
+
+<img width="641" alt="création OS machine virtuelle " src="https://github.com/user-attachments/assets/4b0a20ce-5921-441e-aa3c-b0757d72681c">
 
 - (à voir si on a installé le firewall, on l'utilise pour séparer nos VLANs sinon on utilise notre routeur Linux)
 
