@@ -4,6 +4,6 @@ Bienvenue sur le Wiki du groupe 14 dans le cadre du cours d'Administration des r
 
 | Prenom         | Nom               | Username         |
 |----------------|-------------------|------------------|
-| Alexandre      | BRUGGER           |                  |
+| Alexandre      | BRUGGER           |   Aleex8         |
 | Lucien         | VERVAEREN         |     Insanytil    |
 | Guillaume      | DELFERIERE        | GuillaumeDelferiere|
