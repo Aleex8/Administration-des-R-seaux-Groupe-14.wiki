@@ -37,15 +37,71 @@ La création et la configuration de nos deux machines virtuelles, qui nous servi
 ## Installation de Windows Server 2022
 L'installation et la configuration de Windows Server 2022 sur nos deux machines virtuelle suivront la procédure décrite via ce lien : https://github.com/Aleex8/Administration-des-R-seaux-Groupe-14/wiki/Installation-de-Windows-Server-2022
 
+## Configuration de la machine virtuelle
+##### Connexion au compte administrateur 
+![page accueil base windows ](https://github.com/user-attachments/assets/21537330-4b27-4125-a0c7-f4f5516f1d05)
 
-## Configuration du domaine 
-##### Configuration de notre Domain Controller sur notre première VM
-- Changement du nom du serveur 
-- Configuration du fuseau horaire
-- Configuration du serveur avec un adressage IP statique
-- Configuration des rôles que le serveur va avoir : Active Directory Domain Service, DNS, DHCP, File Sharing
-- Promotion du serveur en tant que Domain Contrôler en donnant un nom de domaine dans le Top Level Domain ".lab"
-- Vérification de l'installation ("dcdiag" et "dcdiag/test:DNS") 
+Pour accéder à la page de connexion, nous utilisons la barre de contrôle sur le côté gauche de l'écran. Nous utilisons le dernier bouton de la liste qui est l'équivalent de "Ctrl + Alt + Delete"
+Nous avons maintenant accès à la page de connexion et pouvons entrer notre mot de passe. 
+![Page accueil windows avec le menu gauche](https://github.com/user-attachments/assets/71221b95-3dc3-4aef-860c-e5626f3e405b)
+
+
+Au lancement de la machine virtuelle, l'application "Server Manager" va pouvoir nous permettre de configurer notre machine. Nous observons qu'il n'y a pas d'option pour ajouter une adresse IP à la machine ce qui nous permet de remarquer qu'il n'y pas de carte réseau. 
+![application Server Manager](https://github.com/user-attachments/assets/5fa6102c-1da1-46ab-bd44-bf330da11320)
+
+##### Installation de la carte réseau
+Nous allons maintenant attribuer une adresse IP statique à notre machine. Nous allons sur le driver Virtio et utilisons le wizard "vitro-win-gt-x64"
+
+![wizard virtio](https://github.com/user-attachments/assets/d6930ac6-ce9f-4486-aabc-d9180dbb8534)
+
+<img width="384" alt="wizard virtio 2" src="https://github.com/user-attachments/assets/437277af-1bc7-40a0-9165-3d6b124cddb5">
+
+<img width="382" alt="wizard virtio 3" src="https://github.com/user-attachments/assets/4ffd3d79-9898-4689-afca-657f5f2722bd">
+
+<img width="378" alt="wizard virtio 4" src="https://github.com/user-attachments/assets/63e5127a-28f1-4ba5-8d7c-369ae13a0220">
+
+<img width="381" alt="wizard virtio 5" src="https://github.com/user-attachments/assets/8d46ea4c-7650-4bb9-bc34-ee301a55853c">
+
+Une fois l'installation terminée, nous cliquons sur finish et nous pouvons voir qu'un paramètre "Ethernet" est apparu dans l'interface du Server Manager
+
+<img width="382" alt="wizard virtio 6" src="https://github.com/user-attachments/assets/5d55a40d-9f85-43df-bba4-da5e292375f3">
+
+
+##### Attribution d'une adresse IP 
+Afin de pouvoir attribuer une adresse IP à notre machine, nous cliquons sur le texte bleu à droite du paramètre Ethernet et sélectionnons le réseau "Ethernet"
+Nous cliquons ensuite sur "Properties" 
+Nous choisissons le protocole IPv4 et cliquons sur "Properties"
+Nous pouvons ensuite choisir l'option "Use the Following Ip address" et nous pouvons donc attribuer une adresse IP statique ) notre machine 
+
+##### Changement du Time zone de la machine 
+Nous choisissons la time zone "(UTC + 01:00) Brussels"
+
+##### Changement du nom de la machine virtuelle
+Nous changeons le nom de la machine virtuelle afin d'améliorer la clarté dans notre infrastructure. 
+Nous cliquons sur le texte bleu à droite du paramètre "Computer Name"
+Nous appliquons les changements effectués et redémarrons la machine 
+
+##### Vérification
+Nous pouvons constater que notre machine est connectée à Internet
+
+## Configuration du Domain Controller sur la machine virtuelle qui nous sert de serveur
+##### Ajout des rôles et des fonctionnalités 
+##### Choix de l'option "Rôle-based or feature-based installation"
+##### Choix du serveur sur lequel nous installons les rôles et les fonctionnalités 
+##### Choix des des rôles que le serveur va tenir
+- File and storage services
+- Active Directory domain services
+- DHCP server
+- DNS Server
+
+##### Ajout de la fonctionnalité "Group Policy Management"
+
+##### Confirmation de l'installation des rôles
+
+## Configuration du Domain Controller 
+
+
+
 
 ## Gestion de l'AD avec la console ADUC
 ##### Ouverture de la console "Active Directory Users and Computer"
