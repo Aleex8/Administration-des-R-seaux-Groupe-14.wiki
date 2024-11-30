@@ -86,6 +86,8 @@ Nous pouvons constater que notre machine est connectée à Internet
 
 ## Configuration du Domain Controller sur la machine virtuelle qui nous sert de serveur
 ##### Ajout des rôles et des fonctionnalités 
+Pour ajouter les rôles et les fonctionnalités que nous voulons à notre serveur, nous devons aller dans la section "Manage" ensuite dans "Add Role and Feature"
+Un wizard d'insallation est lancé. 
 ##### Choix de l'option "Rôle-based or feature-based installation"
 ##### Choix du serveur sur lequel nous installons les rôles et les fonctionnalités 
 ##### Choix des des rôles que le serveur va tenir
@@ -93,14 +95,42 @@ Nous pouvons constater que notre machine est connectée à Internet
 - Active Directory domain services
 - DHCP server
 - DNS Server
+Lors de l'ajout d'un rôle, il faut cliquer sur "Ad Features" du pop-up
 
 ##### Ajout de la fonctionnalité "Group Policy Management"
+Nous ajoutons uniquement la fonctionnalité "Group Policy Management"
 
-##### Confirmation de l'installation des rôles
+##### Page concernant le ..., DHCP Server et DNS Server
+Nous cliquons simplement sur "Next"
+
+##### Installation des rôles et des fonctionnalités 
 
 ## Configuration du Domain Controller 
+Maintenant que les rôles du serveur ont été déterminés, nous pouvons maintenant cliquer sur l'option "Promote this server to a domain controller". Cela nous serviras à controler le domaine que nous allons créer avec notre serveur machine.
 
+Nous cliquons sur "Add a new forest" car nous n'avons pas de domaine parent. Notre nom de domaine sera "stu14.lab"
 
+##### Choix de l'option "serveur DNS"
+Nous cochons l'option serveur DNS et choisissons un nouveau mot de passe pour le Recovery Mode
+
+##### Les options DNS 
+Nous ne pouvons pas créer de déléguation DNS, nous cliquons simplement sur NEXT
+
+##### Choix du nom de domaine
+Nous choisissons de laisser le nom de domaine de base qui est "STU14"
+
+##### Choix des emplacements
+Nous laissons les emplacements proposés par défaut
+
+##### Récap des options
+Nous vérifions que tous les paramètres choisis soient les bons et cliquons sur "Next"
+
+##### Finalisation de la configuration du Domain Controller
+Nous cliquons sur l'option "Install. 
+Une fois l'installation finie, notre machine va redémarrer car l'Active Directory a été installé dessus
+
+##### Vérification
+Nous effectuons la commande "dcdiag" pour vérifier que nos connexions et que notre DNS sont configurés correctement
 
 
 ## Gestion de l'AD avec la console ADUC
