@@ -194,6 +194,8 @@ Une fois l'installation finie, notre machine va redémarrer car l'Active Directo
 ##### Vérification
 Nous effectuons la commande "dcdiag" pour vérifier que nos connexions et que notre DNS sont configurés correctement
 
+<img width="504" alt="vérification installation domain controller" src="https://github.com/user-attachments/assets/809a0dd4-97b0-4f0b-a874-7b2cc692397e">
+
 
 ## Gestion de l'AD avec la console ADUC
 ##### Ouverture de la console "Active Directory Users and Computer"
