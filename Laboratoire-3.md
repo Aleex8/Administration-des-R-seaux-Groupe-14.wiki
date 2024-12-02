@@ -69,8 +69,17 @@ Une fois l'installation terminée, nous cliquons sur finish et nous pouvons voir
 
 ##### Attribution d'une adresse IP 
 Afin de pouvoir attribuer une adresse IP à notre machine, nous cliquons sur le texte bleu à droite du paramètre Ethernet et sélectionnons le réseau "Ethernet"
-Nous cliquons ensuite sur "Properties" 
+ 
+![Attribution IP 1](https://github.com/user-attachments/assets/1b1026b9-f70e-49c8-988f-06f7c9a178ce)
+
+Nous cliquons ensuite sur "Properties"
+
+![Adresse IP 2](https://github.com/user-attachments/assets/85bd56f0-b477-4022-9f10-b9804a77d6f1)
+
 Nous choisissons le protocole IPv4 et cliquons sur "Properties"
+
+![Adresse IP 3](https://github.com/user-attachments/assets/ff8672e4-67cb-49e4-b3e0-8f5cde4e85b4)
+
 Nous pouvons ensuite choisir l'option "Use the Following Ip address" et nous pouvons donc attribuer une adresse IP statique ) notre machine 
 
 <img width="302" alt="IP VM Windows" src="https://github.com/user-attachments/assets/e0bb0f5c-ab66-4c87-96e0-45b7f03e4584">
@@ -103,8 +112,6 @@ Pour ajouter les rôles et les fonctionnalités que nous voulons à notre serveu
 Un wizard d'insallation est lancé. 
 
 <img width="607" alt="begin wizard installation" src="https://github.com/user-attachments/assets/812d0a14-3f34-4076-ae2e-f84cf29de7b8">
-
-<img width="607" alt="begin wizard installation" src="https://github.com/user-attachments/assets/79250cfc-51b1-4175-9224-4240f4cc51af">
 
 ##### Choix de l'option "Rôle-based or feature-based installation"
 
