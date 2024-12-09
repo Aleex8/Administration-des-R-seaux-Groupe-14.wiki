@@ -103,6 +103,8 @@ Nous appliquons les changements effectués et redémarrons la machine
 ##### Vérification
 Nous pouvons constater que notre machine est connectée à Internet
 
+<img width="275" alt="Connection internet dans la VM " src="https://github.com/user-attachments/assets/4e9b4815-4e88-4c41-b8e2-a5ac4da5f60f">
+
 ## Configuration du Domain Controller sur la machine virtuelle qui nous sert de serveur
 ##### Ajout des rôles et des fonctionnalités 
 Pour ajouter les rôles et les fonctionnalités que nous voulons à notre serveur, nous devons aller dans la section "Manage" ensuite dans "Add Role and Feature"
@@ -207,20 +209,76 @@ Nous effectuons la commande "dcdiag" pour vérifier que nos connexions et que no
 ## Gestion de l'AD avec la console ADUC
 ##### Ouverture de la console "Active Directory Users and Computer"
 - Cette console va gérer les objets de l'Active Directory (utilisateurs, groupes utilisateurs et machines)
+
 ##### Création des "Organizational Units"
-- Ces "OU" nous servirons de répertoires d'objet ayant une structure hiérarchique
+- Ces "OU" nous servirons de répertoires d'objet afin d'avoir une structure propre dans notre Active Directory 
+
+###### Étapes de la création d'un Organizational Unit 
+1. Nous allons dans la section "Tools" et nous choisissons l'option "Active Directory Users and Computers"
+2. Nous faisons un clic droit sur notre domaine stu14.lab. Nous choisissons l'option "New" et ensuite "Organizational Unit"
+3. Nous choisissons le nom que nous voulons et cliquons sur "OK"
+
+En suivant ces différentes Étapes, nous allons créer 3 "OU" différentes : 
 - Création d'une nouvelle "OU" : Utilisateurs
 - Création d'une nouvelle "OU" : Groupes
 - Création d'une nouvelle "OU" : Ordinateurs
+
 ##### Création d'un utilisateur dans "Utilisateurs"
-- Création de l'utilisateur "Groupe14" 
+-Nous faisons un clic droit sur l'Organizational Unit "utilisateurs". Nous choisissons ensuite l'option "New" et ensuite "User"
+- Nous pouvons configurer les informations sur l'utilisateur que nous venons de créer
+- Nous choisissons un mot de passe que l'utilisateur concerné pourra changer plus tard
+- Nous cliquons ensuite sur "Finish" pour terminer la création de l'utilisateur. 
+
 ##### Création d'un groupe dans "Groupe"
-- Création d'un groupe "Étudiant"
+- Nous faisons un clic droit sur l'Organizational Unit "groupes". Nous choisissons l'option "New" et ensuite "Group"
+- Nous pouvons choisir les différents paramètres du groupe. Nous gardons les paramètres par défaut des options "Group Scope" et "Group Type"
+
 ##### Ajout d'un utilisateur au groupe 
-- Ajout de l'utilisateur "Groupe14" au groupe "Étudiant"
-##### Sur le poste client sous Windows 
-- Configuration du serveur AD en serveur DNS 
-- Jointure du domaine créé précédemment (on retrouve notre machine dans la console ADUC du serveur qu'on déplace dans l'OU "Ordinateurs"
-- Vérification de la connexion sur le poste client du compte utilisateur "Groupe14"
+- Pour ajouter un utilisateur à un groupe, nous allons dans l'OU "utilisateurs" et nous faisons un clic droit. Nous cliquons ensuite sur l'option "Add to a Group"
+- Nous entrons le nom de groupe auquel nous voulons ajouter notre utilisateur. Nous cliquons sur "Check Names" pour que le système valide le nom que nous avons entré. 
+- Pour vérifier que notre utilisateur a bien été ajouté au groupe que nous voulons, nous pouvons regarder dans l'onglet "Member Of" des propriétés de l'utilisateur. 
+
+## Ajout d'une machine dans le domaine
+- Nous allons ajouter la 2ème machine virtuelle qui joue le rôle de client dans notre domaine "stu14.lab"
+
+##### Changement du serveur DNS 
+- Nous devons changer la configuration réseau de la machine client pour qu'elle utilise la machine WIN-SERVER (Domain Controller) comme serveur DNS principal. 
+- Nous allons donc changer les paramètres DNS dans les propriétés réseau en entrant l'adresse IP du WIN-SERVER comme serveur DNS principal
+
+##### Ajout de la machine dans le domaine
+- Nous cliquons sur le texte à droite du paramètre "Computer Name" qui se trouve dans l'interface "Server Manager" de la machine client. Nous cochons l'option "Domain" et entrons "stu14.lab" dans la zone de texte en dessous
+- Pour rejoindre le domaine, nous devons utiliser un compte utilisateur qui a les permissions. Nous allons donc utiliser le compte utilisateur que nous avons créé ci-dessus. 
+
+##### Vérification
+- L'ordinateur a bien été ajouté au domaine "stu14.lab"
 
 ## Gestion de domaine
+##### Création d'un GPO (voir à quoi ça correspond)
+- Nous allons créer un GPO "Etudiants Policy" qui donnera certains droits aux utilisateurs du groupe "Étudiants"
+- Nous allons dans l'onglet "Tools" et ensuite dans "Group Policy Management"
+- Nous trouvons un dossier "Group Policy Objects" dans le domaine stu14.lab. Nous faisons un clic droit sur ce dossier et ensuite sur "New"
+- Nous choisissons le nom que nous voulons 
+- Notre GPO maintenant créé, nous allons l'éditer pour changer les droits que les utilisateurs vont avoir. Nous faisons donc un clic droit sur le GPO et cliquons sur l'option "Edit"
+- Nous allons dans l'onglet "Settings" et faisons un clic droit sur "Edit"
+
+##### Modification des paramètres NTP 
+- Nous pouvons retrouver les paramètres NTP dans le dossier "Time Providers"
+- Pour activer les 2 paramètres liés au Windows NTP Client, nous faisons un double clic sur chaque paramètres et cochons l'option "Enable" dans le pop-up qui est apparu. 
+
+##### Ajout d'une politique de complexité des mots de passe
+- Nous allons dans la section "Account Policies" et ensuite dans "Password Policy" afin de retrouver les différentes politiques de complexité de mots de passe. 
+- Nous activons le paramètre "Password must meet complexity requirements" en double cliquant sur le paramètre et en cochant "Enable"
+- Nous pouvons constater que le paramètre a été activé
+
+##### Activation du RDP pour les utilisateurs 
+- Nous allons éditer le paramètre "Allow users to Connect remotely by using Remote Desktop Services" afin d'autoriser la connexion RDP pour les membres du groupe "Étudiants". Ce paramètre se trouve dans le dossier "Connections" qui se trouve dans le dossier "Remote Desktop Sessions"
+- Nous cochons ensuite "Enable" pour activer ce paramètre
+- Nous constatons que le paramètre a été activé
+
+##### Liaison d'un GPO avec un groupe 
+- Nous allons maintenant lier notre GPO à notre groupe "Étudiants" pour que les politiques que nous avons configuré ci-dessus puisse être appliquer à tous les utilisateurs de notre groupe. 
+- Nous faisons un clic droit sur l'OU "groupes" et choisissons "Link an Existing GPO"
+- Nous choisissons le domaine "stu14.lab" et notre GPO "Etudiants Policy"
+- Nous allons dans la partie "Security Filtering" qui se trouve dans notre "Etudiants Policy" pour pouvoir gérer les groupes d'utilisateurs qui ont accès à ce GPO. Nous ajoutons le groupe "Étudiants" en cliquons sur "Add"
+- Nous retirons les "Authenticated Users" pour que seuls les utilisateurs du groupe "Étudiants" utilisent ce GPO
+- Nous pouvons vérifier que seul le groupe "Étudiants" ait accès au GPO "Etudiants Policy"
