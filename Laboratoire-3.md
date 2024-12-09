@@ -139,6 +139,7 @@ Nous ajoutons uniquement la fonctionnalité "Group Policy Management"
 
 ##### Page concernant le DHCP Server, DNS Server et l'AD DS
 Nous cliquons simplement sur "Next"
+
 <img width="604" alt="dhcp server" src="https://github.com/user-attachments/assets/c2a92977-1f38-4663-9eb7-c5b5997f9052">
 
 <img width="600" alt="dns server" src="https://github.com/user-attachments/assets/1031d075-1eac-48bc-88d7-4bc48090a871">
@@ -168,26 +169,32 @@ Nous cochons l'option serveur DNS et choisissons un nouveau mot de passe pour le
 
 ##### Les options DNS 
 Nous ne pouvons pas créer de déléguation DNS, nous cliquons simplement sur NEXT
+
 <img width="579" alt="pas de délégation DNS " src="https://github.com/user-attachments/assets/b2018ec2-4baa-4445-8887-c4f30969bea9">
 
 ##### Choix du nom de domaine
 Nous choisissons de laisser le nom de domaine de base qui est "STU14"
+
 <img width="584" alt="Nom de domaine NETBIOS" src="https://github.com/user-attachments/assets/a5ab7389-6c50-4419-a5a7-9bea20e0bded">
 
 ##### Choix des emplacements
 Nous laissons les emplacements proposés par défaut
+
 <img width="581" alt="Chemin par défaut " src="https://github.com/user-attachments/assets/f1bc7ff0-0a25-4855-874f-342d127dc9b2">
 
 
 ##### Récap des options
 Nous vérifions que tous les paramètres choisis soient les bons et cliquons sur "Next"
+
 <img width="578" alt="bon paramètres donc next" src="https://github.com/user-attachments/assets/b7187b92-e9c7-4e19-bed4-e488ececa99b">
 
 ##### Finalisation de la configuration du Domain Controller
 Nous cliquons sur l'option "Install. 
+
 <img width="581" alt="installation domain controlller" src="https://github.com/user-attachments/assets/f74f0aea-d517-4872-a2b1-5d40de03c366">
 
 Une fois l'installation finie, notre machine va redémarrer car l'Active Directory a été installé dessus
+
 ![installation terminée domain controller](https://github.com/user-attachments/assets/70534b0b-7d90-4a42-8611-bd99e0b08457)
 
 
