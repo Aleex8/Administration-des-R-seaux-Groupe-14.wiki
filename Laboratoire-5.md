@@ -211,3 +211,66 @@ Nous allons copier le fichier de configuration pour logrotate :
     cp /opt/librenms/misc/librenms.logrotate /etc/logrotate.d/librenms
 
 ## Installation de LibreNMS via son interface graphique 
+### Accéder à l'interface d'installation
+Nous allons accéder à l'interface web de LibreNMS depuis un navigateur sur notre machine virtuelle via l'URL suivante : **à compléter **
+### Vérification des prérequis
+Nous vérifions que nous avons bien les prérequis et cliquons sur l'icône de base de données pour continuer 
+
+### Connexion à la base de données
+Pour connecter LibreNMS à la base de données, nous entrons les informations de connexion suivantes : 
+- Host : localhost
+- Port : 3306
+- User : librenms
+- Password : notre mot de passe 
+- Database Name : librenms
+Nous pouvons ensuite lancer la construction de la base de données. 
+
+### Création de l'utilisateur administrateur 
+Nous allons créer et configurer l'utilisateur administrateur qui permettra de gérer LibreNMS. Nous entrons donc le nom de l'utilisateur admin, nous lui attribuons un mot de passer et nous indiquons une adresse mail. 
+
+Nous pouvons vérifier que l'utilisateur admin a été correctement créé
+
+### Finalisation de l'installation
+Lorsque l'utilisateur admin est créé, nous cliquons sur l'icône de validation, nous gardons les paramètres par défaut et cliquons sur le bouton "Finish Install"
+Pour terminer l'installation, nous cliquons sur le bouton "Validate Install"
+Une fois l'installation terminée, nous arrivons sur un menu et nous allons pouvoir ajouter les nodes à monitorer.
+
+## Ajout des nodes à monitorer
+### Connexion à LibreNMS
+Nous nous connectons à LibreNMS avec l'identifiant et le mot de passer de l'utilisateur administrateur créé ci-dessus. 
+
+### Ajout d'un node à monitorer
+Les nodes que nous voulons monitorer sont nos hyperviseurs "hyp-stu-141" et "hyp-stu-142". Nous allons donc les ajouter en cliquant sur "devices" et ensuite "add device"
+
+Nous encodons les informations demandées concernant l'hyperviseur "hyp-stu-141" : **Point à revoir **
+- Hostname ou IP
+- SNMP Port : 
+- Community : 
+
+Nous appuyons ensuite sur le bouton "Add device" afin d'ajouter le node.
+
+Si un message d'erreur apparait indiquant que le serveur LibreNMS n'a pas pu réaliser un ping vers l'hyperviseur, il faut vérifier que l'hyperviseur soit bien actif et qu'il n'y ait pas de règles de firewall qui pourrait bloquer les requêtes
+
+**Voir si on a un problème avec le firewall**
+
+Si un message d'erreur apparait lié à SNMP, il s'agit simplement de notre SNMP qui n'est pas activé sur l'hyperviseur. Nous devons donc procéder à l'installation et la configuration de SNMP sur l'hyperviseur. 
+
+### Installation et configuration de SNMP sur l'hyperviseur
+Voici la commande à exécuter sur l'hyperviseur pour installer SNMP : 
+
+    apt install snmpd
+
+Nous devons ensuite ajouter les paramètres nécessaires dans le fichier "/etc/snmp/snmp.conf" qui vont nous servir à avoir un accès SNMP depuis la machine de monitoring par exemple. 
+Nous devons donc remplacer les lignes "agentAdress" et "rocommunity" par ceci : 
+
+    agentAddress udp:161
+    rocommunity public default -V systemonly
+
+Nous devons ensuite redémarrer le service SNMPD pour appliquer les changements : 
+
+    systemctl restart snmpd
+
+Nous pouvons maintenant retourner sur notre page d'ajout de nodes pour rentrer les informations nécessaires et ajoutons l'hyperviseur en cliquant sur le bouton "Add Device". 
+Nous répétons les mêmes étapes pour ajouter notre deuxième hyperviseur et nous pouvons ensuite voir tous les nodes qui ont été ajoutés. Nous pouvons maintenant monitorer nos hyperviseurs
+
+## Synthèse SNMP
