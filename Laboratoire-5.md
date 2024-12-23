@@ -8,9 +8,8 @@ Pour réaliser le laboratoire 5, il faut que nos 2 hyperviseurs "hyp-stu-141" et
 
 ## Création et configuration d'une nouvelle machine 
 ### Création de la machine virtuelle 
-Voici le lien montrant la procédure concernant la création de la machine virtuelle qui servira de serveur dans le monitoring LibreNMS.
-### Configuration de la machine virtuelle 
-Voici le lien montrant la procédure concernant l'installation du système d'exploitation de la machine virtuelle.
+La procédure pour la création de machine virtuelle a été abordée dans le point 8 du [Laboratoire 1](https://github.com/Aleex8/Administration-des-R-seaux-Groupe-14/wiki/Laboratoire-1). 
+La procédure pour la configuration d'une machine virtuelle a été abordée au point 9 du [Laboratoire 1](https://github.com/Aleex8/Administration-des-R-seaux-Groupe-14/wiki/Laboratoire-1).
 
 ## Configuration d'un serveur de monitoring LibreNMS 
 ### Mise à jour des packages
