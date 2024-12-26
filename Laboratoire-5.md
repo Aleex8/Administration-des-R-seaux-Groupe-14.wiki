@@ -41,6 +41,8 @@ Pour mettre à jour nos packages, nous utilisons la commande :
 
 Voici une erreur que nous pourrions rencontrer : 
 
+![Erreur APT](https://github.com/user-attachments/assets/2060ba5d-8c11-49cc-ad50-10861325694d)
+
 Si cette erreur se produit, nous devons modifier le fichier source d'APT pour y ajouter les dépôts nécessaires. Nous devons donc aller dans le fichier "/etc/apt/sources.list" avec la commande : 
 
     nano /etc/apt/sources.list
@@ -50,6 +52,8 @@ Nous remplaçons le contenu du fichier par :
     deb http://deb.debian.org/debian bookworm main contrib non-free
     deb http://security.debian.org/debian-security bookworm-security main contrib non-free
     deb http://deb.debian.org/debian bookworm-updates main contrib non-free
+
+![nano :etc:apt:sources list](https://github.com/user-attachments/assets/327976ce-1e03-43fe-864a-8e21be59a52b)
 
 Nous pouvons maintenant mettre à jour nos packages avec la commande mentionnée ci-dessus
 ### Installation des packages requis
@@ -69,6 +73,8 @@ Voici la commande qui nous permettra de clôner le dépôt Github dans le réper
 
     cd /opt
     git clone https://github.com/librenms/librenms.git
+
+![git clone librenms](https://github.com/user-attachments/assets/4da26962-bd8a-4848-91e1-c889dfac7f7b)
 
 ### Configuration des permissions 
 Voici les commandes à utiliser pour faire en sorte que LibreNMS puisse accéder et gérer les fichiers correctement : 
@@ -99,6 +105,8 @@ Nous pouvons remplacer dans chaque fichier, le fuseau horaire en remplaçant la 
 
     date.timezone = "Europe/Brussels"
 
+![Fuseau horaire php](https://github.com/user-attachments/assets/3b50d749-bd0a-4fc5-b1ab-9001f6fa22a9)
+
 Attention, il ne faut pas oublier d'enlever le ; devant pour décommenter la ligne
 
 ## Configuration de MariaDB
@@ -111,6 +119,8 @@ Voici les lignes à ajouter dans la section [mysqld] pour régler certaines opti
 
     innodb_file_per_table=1
     lower_case_table_names=0
+
+![config mariadb](https://github.com/user-attachments/assets/2ce19e88-65ee-4c7a-a910-7c50bbee6bc9)
 
 Voici les commandes à exécuter pour redémarrer afin d'appliquer les changements : 
 
