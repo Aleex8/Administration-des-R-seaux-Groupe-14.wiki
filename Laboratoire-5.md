@@ -12,6 +12,27 @@ La procédure pour la création de machine virtuelle a été abordée dans le po
 
 La procédure pour la configuration d'une machine virtuelle a été abordée au point 9 du [Laboratoire 1](https://github.com/Aleex8/Administration-des-R-seaux-Groupe-14/wiki/Laboratoire-1).
 
+Nous avons installé une interface graphique (Xfce) afin de rendre l'utilisation plus facile. Voici la commande à effectuer pour installer cette interface graphique : 
+
+    sudo apt install -y xfce4 xfce4-goodies xorg dbus-x11 lightdm
+
+Voici le détail de cette commande : 
+- xfce4 : Interface que l'on veut installer
+- xfce4-goodies : Les outils nécessaire pour Xfce
+- xorg : Serveur graphique nécessaire pour exécuter l'interface graphique 
+- bus-x11 : Nécessaire pour certaines applications graphiques 
+- lightdm : Gestionnaire de session graphique 
+
+Une fois l'installation terminée, nous pouvons redémarrer la VM avec la commande suivante : 
+
+    sudo reboot 
+
+Nous avons aussi installé Firefox sur notre VM. Voici la commande à exécuter : 
+
+    sudo apt install -y firefox-esr
+
+Nous allons ensuite dans l'onglet "Paramètres" et dans l'onglet "Application par défaut" afin de définir le navigateur FireFox comme navigateur par défaut.
+
 ## Configuration d'un serveur de monitoring LibreNMS 
 ### Mise à jour des packages
 Pour mettre à jour nos packages, nous utilisons la commande : 
