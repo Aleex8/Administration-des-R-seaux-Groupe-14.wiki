@@ -105,7 +105,7 @@ Nous pouvons remplacer dans chaque fichier, le fuseau horaire en remplaçant la 
 
     date.timezone = "Europe/Brussels"
 
-![Fuseau horaire php](https://github.com/user-attachments/assets/3b50d749-bd0a-4fc5-b1ab-9001f6fa22a9)
+![fuseau horaire](https://github.com/user-attachments/assets/7c854764-2148-4a60-9bc4-5ddddb349377)
 
 Attention, il ne faut pas oublier d'enlever le ; devant pour décommenter la ligne
 
@@ -149,9 +149,11 @@ Nous allons maintenant modifié ce fichier en apportant les modifications suivan
 - remplacer la section [www] par [librenms]
 - Configurer les paramètres suivants : 
 
-    user = librenms
-    group = librenms
+    user = librenms 
+    group = librenms 
     listen = /run/php-fpm-librenms.sock
+
+![php-fpm](https://github.com/user-attachments/assets/8a0018ad-fc12-440f-bf17-743cd88ad1f4)
 
 ### Configuration de nginx 
 Nous allons configurer le serveur web nginx pour pouvoir utiliser facilement l'interface graphique de LibreNMS. 
@@ -184,6 +186,8 @@ Nous ajoutons au fichier, la configuration suivante :
      }
     }
 
+![librenms vhost](https://github.com/user-attachments/assets/528d47a4-d796-4d3f-a439-6dc48f8e6296)
+
 Nous allons maintenant conserver uniquement la configuration faite pour LibreNMS en supprimant la configuration par défaut de nginx : 
 
      rm /etc/nginx/sites-enabled/default
@@ -207,6 +211,8 @@ Voici les commandes à effectuer afin de créer un nouveau fichier de configurat
     nano /etc/snmp/snmpd.conf
 
 Dans ce fichier, nous allons modifier le "RANDOMSTRINGGOESHERE" et allons l'appeler "monitoring"
+
+![snmpd con](https://github.com/user-attachments/assets/b93eb6b0-2493-444e-a673-9b08866ea576)
 
 Voici les commandes pour ajouter le script nécessaire pour détecter la distribution du système d'exploitation : 
 
@@ -243,7 +249,8 @@ Nous allons copier le fichier de configuration pour logrotate :
 
 ## Installation de LibreNMS via son interface graphique 
 ### Accéder à l'interface d'installation
-Nous allons accéder à l'interface web de LibreNMS depuis un navigateur sur notre machine virtuelle via l'URL suivante : **à compléter **
+Nous allons accéder à l'interface web de LibreNMS depuis un navigateur sur notre machine virtuelle via l'URL suivante : http://lnms-monitoring.stu14.lab/install
+
 ### Vérification des prérequis
 Nous vérifions que nous avons bien les prérequis et cliquons sur l'icône de base de données pour continuer 
 
@@ -253,38 +260,57 @@ Pour connecter LibreNMS à la base de données, nous entrons les informations de
 - Port : 3306
 - User : librenms
 - Password : notre mot de passe 
-- Database Name : librenms
+- Database Name : librenms 
+
+![infos db](https://github.com/user-attachments/assets/f54800d6-48e0-4016-a504-672de4844cbf)
+
 Nous pouvons ensuite lancer la construction de la base de données. 
+
+![build db reussi](https://github.com/user-attachments/assets/693b7fb3-179b-4629-b227-3079bbbfeab3)
 
 ### Création de l'utilisateur administrateur 
 Nous allons créer et configurer l'utilisateur administrateur qui permettra de gérer LibreNMS. Nous entrons donc le nom de l'utilisateur admin, nous lui attribuons un mot de passer et nous indiquons une adresse mail. 
 
+![creation user admin](https://github.com/user-attachments/assets/e4c78796-d9c6-4e54-991e-12ee43d4d94c)
+
 Nous pouvons vérifier que l'utilisateur admin a été correctement créé
+
+![user admin reussi](https://github.com/user-attachments/assets/26c2f9a5-1e53-4af7-bc48-ee73d85f2b31)
 
 ### Finalisation de l'installation
 Lorsque l'utilisateur admin est créé, nous cliquons sur l'icône de validation, nous gardons les paramètres par défaut et cliquons sur le bouton "Finish Install"
+
+![finir installation librnms](https://github.com/user-attachments/assets/cf1eada2-583f-4611-8268-6ec6a181ea1a)
+
 Pour terminer l'installation, nous cliquons sur le bouton "Validate Install"
-Une fois l'installation terminée, nous arrivons sur un menu et nous allons pouvoir ajouter les nodes à monitorer.
+
+![validation installation](https://github.com/user-attachments/assets/3c08cfba-616e-4138-badd-887594cb5db0)
+
+Une fois l'installation terminée, nous arrivons sur un menu et nous allons pouvoir ajouter les nodes à monitorer. 
+
+![validate](https://github.com/user-attachments/assets/bfb4de7f-1f97-4fa6-bae2-85d2f3444845)
 
 ## Ajout des nodes à monitorer
 ### Connexion à LibreNMS
 Nous nous connectons à LibreNMS avec l'identifiant et le mot de passer de l'utilisateur administrateur créé ci-dessus. 
 
 ### Ajout d'un node à monitorer
-Les nodes que nous voulons monitorer sont nos hyperviseurs "hyp-stu-141" et "hyp-stu-142". Nous allons donc les ajouter en cliquant sur "devices" et ensuite "add device"
+Les nodes que nous voulons monitorer sont nos hyperviseurs "hyp-stu-141" et "hyp-stu-142". Nous allons donc les ajouter en cliquant sur "devices" et ensuite "add device". 
 
-Nous encodons les informations demandées concernant l'hyperviseur "hyp-stu-141" : **Point à revoir **
-- Hostname ou IP
-- SNMP Port : 
-- Community : 
+![add devices](https://github.com/user-attachments/assets/23223246-42e0-416f-99a0-d395a3f74f9f)
+
+Nous encodons les informations demandées concernant l'hyperviseur "hyp-stu-141" : 
+- Hostname ou IP : 172.16.0.14
+- SNMP Port : 161
+- Community : public
 
 Nous appuyons ensuite sur le bouton "Add device" afin d'ajouter le node.
 
-Si un message d'erreur apparait indiquant que le serveur LibreNMS n'a pas pu réaliser un ping vers l'hyperviseur, il faut vérifier que l'hyperviseur soit bien actif et qu'il n'y ait pas de règles de firewall qui pourrait bloquer les requêtes
-
-**Voir si on a un problème avec le firewall**
+![infos hyp1](https://github.com/user-attachments/assets/8ae4ab27-c17b-46ba-8a1e-19269be87b0a)
 
 Si un message d'erreur apparait lié à SNMP, il s'agit simplement de notre SNMP qui n'est pas activé sur l'hyperviseur. Nous devons donc procéder à l'installation et la configuration de SNMP sur l'hyperviseur. 
+
+![porblem snmp](https://github.com/user-attachments/assets/7cbbd987-9b1b-4f3d-9641-11775a0dfb55)
 
 ### Installation et configuration de SNMP sur l'hyperviseur
 Voici la commande à exécuter sur l'hyperviseur pour installer SNMP : 
@@ -297,11 +323,20 @@ Nous devons donc remplacer les lignes "agentAdress" et "rocommunity" par ceci :
     agentAddress udp:161
     rocommunity public default -V systemonly
 
+![reglages snmp](https://github.com/user-attachments/assets/e36c5fba-7d7a-4d66-9ee3-6aacf7aff216)
+
 Nous devons ensuite redémarrer le service SNMPD pour appliquer les changements : 
 
     systemctl restart snmpd
 
 Nous pouvons maintenant retourner sur notre page d'ajout de nodes pour rentrer les informations nécessaires et ajoutons l'hyperviseur en cliquant sur le bouton "Add Device". 
-Nous répétons les mêmes étapes pour ajouter notre deuxième hyperviseur et nous pouvons ensuite voir tous les nodes qui ont été ajoutés. Nous pouvons maintenant monitorer nos hyperviseurs
+Notre hyperviseur a bin été installé : 
+
+![hyp1 reussi](https://github.com/user-attachments/assets/e4eb3d6b-4090-4eb7-a886-76055bf11cf4)
+
+Nous répétons les mêmes étapes pour ajouter notre deuxième hyperviseur.
+Nous pouvons ensuite voir tous les nodes qui ont été ajoutés. Nous pouvons maintenant monitorer nos hyperviseurs : 
+ 
+![monitoring](https://github.com/user-attachments/assets/7f75ad61-84fe-4bdd-a20d-13e432f8f1b4)
 
 ## Synthèse SNMP
